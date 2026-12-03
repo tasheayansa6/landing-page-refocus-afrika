@@ -7,6 +7,7 @@ import CurriculumSection from "../components/home/CurriculumSection";
 import PathwaysSection from "../components/home/PathwaysSection";
 import ApplicationSection from "../components/home/ApplicationSection";
 import CalloutSection from "../components/home/CalloutSection";
+import Leadership from "../components/home/Leadership";
 import SiteShell from "../components/layout/SiteShell";
 
 export default function HomePage() {
@@ -22,6 +23,7 @@ export default function HomePage() {
         <PathwaysSection />
         <ApplicationSection />
         <CalloutSection />
+        <Leadership />
       </div>
     </SiteShell>
   );

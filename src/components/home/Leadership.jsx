@@ -1,15 +1,64 @@
-import { useState, useRef, useEffect, useCallback } from "react";
-import { teamMembers, haloRings } from "../data";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { haloRings, teamMembers } from "../../data/leadership";
+
+function LeaderPhoto({ member, className = "" }) {
+  if (member.image) {
+    return (
+      <img
+        className={`h-full w-full object-cover object-top ${className}`}
+        src={member.image}
+        alt={member.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid h-full w-full place-items-center bg-gradient-to-br from-primary-container to-secondary font-headline-md text-5xl tracking-wide text-on-primary ${className}`}
+    >
+      {member.initials}
+    </span>
+  );
+}
 
 function TeamModal({ member, onClose }) {
   const closeRef = useRef(null);
+  const dialogRef = useRef(null);
+
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
+
     function handleKeyDown(event) {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialogRef.current) return;
+
+      const focusable = dialogRef.current.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
+
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
@@ -19,44 +68,59 @@ function TeamModal({ member, onClose }) {
 
   return (
     <div
-      className="av3-modal"
+      className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-primary/75 p-3 backdrop-blur-sm sm:p-7"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <div
-        className="av3-modal-dialog"
+        ref={dialogRef}
+        className="relative my-auto w-full max-w-4xl bg-surface-container-lowest p-6 shadow-2xl sm:p-10"
         role="dialog"
         aria-modal="true"
         aria-labelledby="teamModalTitle"
       >
         <button
           ref={closeRef}
-          className="av3-modal-close"
+          className="absolute right-3.5 top-3.5 grid h-10 w-10 place-items-center rounded-full border border-outline-variant bg-surface-container-lowest text-2xl leading-none text-primary transition-colors hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
           type="button"
           aria-label="Close bio"
           onClick={onClose}
         >
-          ×
+          &times;
         </button>
-        <p className="av3-kicker">Our Team</p>
-        <div className="av3-modal-grid">
-          <div className="av3-modal-photo">
-            {member.image ? (
-              <img src={member.image} alt={member.alt} loading="lazy" decoding="async" />
-            ) : (
-              <span className="av3-leader-initials" aria-hidden="true">
-                {member.initials}
-              </span>
-            )}
+
+        <p className="font-label-eyebrow text-label-eyebrow uppercase tracking-widest text-secondary">
+          Our Team
+        </p>
+
+        <div className="mt-space-md grid grid-cols-1 gap-gutter md:grid-cols-[280px_minmax(0,1fr)]">
+          <div className="mx-auto aspect-square w-full max-w-[340px] overflow-hidden bg-gradient-to-br from-primary-container to-secondary md:aspect-[4/5]">
+            <LeaderPhoto member={member} />
           </div>
-          <div className="av3-modal-copy">
-            <h2 id="teamModalTitle">{member.name}</h2>
-            <p className="av3-modal-role">{member.title}</p>
-            {member.quote && <blockquote>{member.quote}</blockquote>}
-            {member.bio.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+
+          <div className="min-w-0">
+            <h2
+              id="teamModalTitle"
+              className="font-headline-md text-headline-md text-primary tracking-tight"
+            >
+              {member.name}
+            </h2>
+            <p className="mt-2 font-label-eyebrow text-label-eyebrow uppercase tracking-widest text-secondary">
+              {member.title}
+            </p>
+
+            {member.quote && (
+              <blockquote className="my-space-md border-l-2 border-secondary-container bg-surface-container-low px-space-md py-space-sm font-headline-sm italic text-primary">
+                {member.quote}
+              </blockquote>
+            )}
+
+            <div className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
+              {member.bio.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -66,8 +130,16 @@ function TeamModal({ member, onClose }) {
 
 function LeaderFigure({ member }) {
   return (
-    <div className="av3-leader-figure" style={{ "--leader-ring": member.ring }}>
-      <svg className="av3-leader-halo" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+    <div
+      className="group/leader relative mb-space-md grid h-[214px] w-[214px] place-items-center rounded-full bg-surface-container-lowest shadow-[0_20px_45px_rgba(8,29,56,0.14)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_rgba(8,29,56,0.2)] sm:h-[240px] sm:w-[240px]"
+      style={{ "--leader-ring": member.ring }}
+    >
+      <svg
+        className="pointer-events-none absolute inset-0 h-full w-full transition-transform duration-500 group-hover/leader:rotate-6"
+        viewBox="0 0 240 240"
+        aria-hidden="true"
+        focusable="false"
+      >
         <g fill="none" stroke="var(--leader-ring)" strokeLinecap="round">
           {haloRings.map((ring, index) => (
             <circle
@@ -81,14 +153,12 @@ function LeaderFigure({ member }) {
           ))}
         </g>
       </svg>
-      <div className="av3-leader-photo">
-        {member.image ? (
-          <img src={member.image} alt={member.alt} loading="lazy" decoding="async" />
-        ) : (
-          <span className="av3-leader-initials" aria-hidden="true">
-            {member.initials}
-          </span>
-        )}
+
+      <div className="relative z-10 grid h-[168px] w-[168px] place-items-center overflow-hidden rounded-full bg-gradient-to-br from-primary-container to-secondary sm:h-[188px] sm:w-[188px]">
+        <LeaderPhoto
+          member={member}
+          className="transition-transform duration-500 group-hover/leader:scale-105"
+        />
       </div>
     </div>
   );
@@ -103,21 +173,38 @@ export default function Leadership() {
   }, []);
 
   return (
-    <section className="av3-section av3-leadership" id="leadership">
-      <div className="av3-shell">
-        <div className="av3-leadership-heading">
-          <p className="av3-kicker">Our Team</p>
-          <h2>Our Leadership Team</h2>
-          <p className="av3-leader-subtitle">Our team, each an expert in their field.</p>
+    <section
+      id="leadership"
+      className="w-full bg-surface-container-low px-margin-tablet py-space-2xl lg:px-margin-desktop"
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="max-w-3xl">
+          <p className="font-label-eyebrow text-label-eyebrow uppercase tracking-widest text-secondary">
+            Our Team
+          </p>
+          <h2 className="mt-space-sm font-headline-lg text-headline-lg-mobile text-primary tracking-tight lg:text-headline-lg">
+            Our Leadership Team
+          </h2>
+          <p className="mt-space-sm font-body-lg text-body-lg text-on-surface-variant">
+            Our team, each an expert in their field.
+          </p>
         </div>
-        <div className="av3-leader-grid">
+
+        <div className="mt-space-xl grid grid-cols-1 justify-items-center gap-x-gutter gap-y-space-xl sm:grid-cols-2 lg:grid-cols-3">
           {teamMembers.map((member) => (
-            <article className="av3-leader-card" key={member.id}>
+            <article
+              key={member.id}
+              className="flex w-full max-w-[340px] flex-col items-center text-center"
+            >
               <LeaderFigure member={member} />
-              <h3>{member.name}</h3>
-              <p className="av3-leader-role">{member.title}</p>
+              <h3 className="font-headline-sm text-headline-sm text-primary tracking-tight">
+                {member.name}
+              </h3>
+              <p className="mt-2 max-w-[300px] font-body-sm text-body-sm text-on-surface-variant">
+                {member.title}
+              </p>
               <button
-                className="av3-leader-link"
+                className="mt-space-sm inline-flex items-center gap-1.5 border-b border-transparent pb-0.5 font-body-sm text-body-sm text-secondary transition-colors hover:border-current focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
                 type="button"
                 onClick={(event) => {
                   triggerRef.current = event.currentTarget;
@@ -126,6 +213,7 @@ export default function Leadership() {
               >
                 Read Bio
                 <svg
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/leader:translate-x-0.5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -142,6 +230,7 @@ export default function Leadership() {
           ))}
         </div>
       </div>
+
       {activeMember && <TeamModal member={activeMember} onClose={closeBio} />}
     </section>
   );
