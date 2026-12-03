@@ -19,10 +19,10 @@ export const teamMembers = [
   },
   {
     id: "lisa-acogny",
-    name: "Lisa Acogny",
-    title: "Founder International Programs / Board member",
+    name: "Dr. Lisa Acogny",
+    title: "President & Co-Founder of Refocus Africa",
     image: "/lisa-acogny.jpg",
-    alt: "Portrait of Lisa Acogny",
+    alt: "Portrait of Dr. Lisa Acogny",
     ring: "#1f3fae",
     bio: [
       "Born in East St. Louis, Illinois, Dr. Lisa Sylvester Acogny is a distinguished multi-ethnic American, French, and Senegalese leader whose life and career reflect an extraordinary commitment to Africa’s growth and global partnerships. A mother of five, she has lived on five continents and visited thirty-six African countries, embodying the spirit of cultural diplomacy and international engagement. Her educational journey began at Tennessee State University, a Historically Black College and University (HBCU), which provided her with the spiritual foundation and motivation to pursue a lifelong mission of improving human existence.",

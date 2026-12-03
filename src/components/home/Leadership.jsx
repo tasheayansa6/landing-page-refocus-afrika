@@ -245,11 +245,8 @@ export default function Leadership({ embedded = false }) {
             Our Team
           </p>
           <h2 className="mt-space-sm font-headline-lg text-headline-lg-mobile text-primary tracking-tight lg:text-headline-lg">
-            Our Leadership Team
+            Our Distinguished Speaker
           </h2>
-          <p className="mt-space-sm font-body-lg text-body-lg text-on-surface-variant">
-            Our team, each an expert in their field.
-          </p>
         </div>
 
         <div className="mt-space-xl grid grid-cols-1 justify-items-center gap-x-gutter gap-y-space-xl sm:grid-cols-2 lg:grid-cols-3">
