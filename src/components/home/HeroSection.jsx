@@ -1,4 +1,5 @@
 import { REGISTRATION_URL } from "../../data/site";
+import Leadership from "./Leadership";
 
 export default function HeroSection() {
   return (
@@ -92,6 +93,7 @@ export default function HeroSection() {
             </div>
           </div>
         </div>
+        <Leadership embedded />
       </section>
       <div className="w-full text-outline-variant/30 overflow-hidden">
         <svg

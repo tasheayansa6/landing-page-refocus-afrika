@@ -164,7 +164,7 @@ function LeaderFigure({ member }) {
   );
 }
 
-export default function Leadership() {
+export default function Leadership({ embedded = false }) {
   const [activeMember, setActiveMember] = useState(null);
   const triggerRef = useRef(null);
   const closeBio = useCallback(() => {
@@ -175,7 +175,11 @@ export default function Leadership() {
   return (
     <section
       id="leadership"
-      className="w-full bg-surface-container-low px-margin-tablet py-space-2xl lg:px-margin-desktop"
+      className={
+        embedded
+          ? "w-full pt-space-xl"
+          : "w-full bg-surface-container-low px-margin-tablet py-space-2xl lg:px-margin-desktop"
+      }
     >
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
