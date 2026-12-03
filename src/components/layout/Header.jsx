@@ -52,7 +52,7 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-9 inset-x-0 z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <header className="fixed top-9 sm:top-10 inset-x-0 z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
       <div className="h-20 w-full px-4 sm:px-8 lg:px-margin-desktop flex items-center justify-between gap-4 sm:gap-gutter">
         <Link
           className="flex items-center gap-space-sm group shrink-0"

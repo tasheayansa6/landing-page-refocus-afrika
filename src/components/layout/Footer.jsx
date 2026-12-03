@@ -17,7 +17,7 @@ export default function Footer() {
         </svg>
       </div>
 
-      <div className="w-full px-margin-desktop py-space-2xl">
+      <div className="w-full px-margin-tablet py-space-2xl lg:px-margin-desktop">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-lg">
           <div className="md:col-span-1 lg:col-span-5">
             <div className="flex items-center gap-space-sm mb-space-sm">

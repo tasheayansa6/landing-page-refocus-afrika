@@ -12,7 +12,12 @@ export default function AnnouncementBanner() {
         className="inline-block w-2 h-2 rounded-full bg-[#e53935] shrink-0"
         aria-hidden="true"
       />
-      <span>Register for 30-Day AI Literacy & Social Media Content Creation Program</span>
+      <span className="min-w-0 truncate whitespace-nowrap sm:hidden">
+        Register for the 30-Day AI Program
+      </span>
+      <span className="hidden sm:inline">
+        Register for 30-Day AI Literacy & Social Media Content Creation Program
+      </span>
       <span className="shrink-0" aria-hidden="true">
         →
       </span>

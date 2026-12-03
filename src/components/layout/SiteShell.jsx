@@ -8,7 +8,7 @@ export default function SiteShell({ children }) {
     <>
       <AnnouncementBanner />
       <Header />
-      <main className="w-full pt-28 bg-surface min-h-screen">{children}</main>
+      <main className="w-full pt-[117px] sm:pt-[121px] bg-surface min-h-screen">{children}</main>
       <Footer />
       <ScrollToHash />
     </>
