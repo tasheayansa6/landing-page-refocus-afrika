@@ -24,6 +24,68 @@ function LeaderPhoto({ member, className = "" }) {
   );
 }
 
+function BioList({ items }) {
+  return (
+    <ul className="space-y-2">
+      {items.map((item, index) => {
+        const separator = item.indexOf(":");
+        const hasLabel = separator > 0 && separator < 48;
+
+        return (
+          <li key={index} className="flex gap-2.5">
+            <span
+              className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rotate-45 border border-secondary"
+              aria-hidden="true"
+            />
+            <span>
+              {hasLabel ? (
+                <>
+                  <strong className="font-semibold text-primary">
+                    {item.slice(0, separator)}:
+                  </strong>
+                  {item.slice(separator + 1)}
+                </>
+              ) : (
+                item
+              )}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function BioContent({ paragraphs }) {
+  const blocks = [];
+
+  paragraphs.forEach((paragraph) => {
+    if (paragraph.startsWith("• ")) {
+      const previous = blocks[blocks.length - 1];
+
+      if (previous?.type === "list") {
+        previous.items.push(paragraph.slice(2));
+      } else {
+        blocks.push({ type: "list", items: [paragraph.slice(2)] });
+      }
+    } else {
+      blocks.push({ type: "paragraph", text: paragraph });
+    }
+  });
+
+  return (
+    <div className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
+      {blocks.map((block, index) =>
+        block.type === "list" ? (
+          <BioList key={index} items={block.items} />
+        ) : (
+          <p key={index}>{block.text}</p>
+        )
+      )}
+    </div>
+  );
+}
+
 function TeamModal({ member, onClose }) {
   const closeRef = useRef(null);
   const dialogRef = useRef(null);
@@ -116,11 +178,7 @@ function TeamModal({ member, onClose }) {
               </blockquote>
             )}
 
-            <div className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
-              {member.bio.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
+            <BioContent paragraphs={member.bio} />
           </div>
         </div>
       </div>
