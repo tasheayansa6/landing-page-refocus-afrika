@@ -177,7 +177,6 @@ function TeamModal({ member, onClose }) {
                 {member.quote}
               </blockquote>
             )}
-
             <BioContent paragraphs={member.bio} />
           </div>
         </div>
@@ -289,7 +288,6 @@ export default function Leadership({ embedded = false }) {
           ))}
         </div>
       </div>
-
       {activeMember && <TeamModal member={activeMember} onClose={closeBio} />}
     </section>
   );

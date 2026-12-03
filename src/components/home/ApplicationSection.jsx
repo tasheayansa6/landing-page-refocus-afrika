@@ -1,11 +1,92 @@
 import { useState } from "react";
-import { applicationSteps, pathwayChips, REGISTRATION_URL } from "../../data/site";
+import { applicationSteps, faqs, pathwayChips, REGISTRATION_URL } from "../../data/site";
 
 const activeChipClasses = "bg-primary text-on-primary";
 const inactiveChipClasses = "bg-surface-container-high text-on-surface-variant hover:text-primary";
+const faqLinkClasses =
+  "font-medium break-all text-secondary underline decoration-secondary/40 underline-offset-2 transition-colors hover:text-primary hover:decoration-primary";
+
+function FaqAnswer({ answer }) {
+  const parts = Array.isArray(answer) ? answer : [{ text: answer }];
+
+  return (
+    <p className="break-words font-body-md text-body-md text-on-surface-variant">
+      {parts.map((part, index) =>
+        part.href ? (
+          <a
+            key={index}
+            className={faqLinkClasses}
+            href={part.href}
+            {...(part.href.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+          >
+            {part.text}
+          </a>
+        ) : (
+          <span key={index}>{part.text}</span>
+        )
+      )}
+    </p>
+  );
+}
+
+function FaqItem({ faq, index, isOpen, onToggle }) {
+  const panelId = `faq-panel-${index}`;
+  const buttonId = `faq-button-${index}`;
+
+  return (
+    <div className="border-b border-outline-variant/35">
+      <h4>
+        <button
+          id={buttonId}
+          className="flex w-full items-start justify-between gap-space-md py-space-md text-left transition-colors hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={onToggle}
+        >
+          <span className="flex items-start gap-space-sm">
+            <span className="pt-1 font-label-eyebrow text-xs font-bold text-secondary">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="font-body-lg text-body-lg font-semibold text-primary">
+              {faq.question}
+            </span>
+          </span>
+          <svg
+            className={`mt-1 h-5 w-5 shrink-0 text-secondary transition-transform duration-300 ${
+              isOpen ? "rotate-180" : ""
+            }`}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </h4>
+      {isOpen && (
+        <div
+          id={panelId}
+          role="region"
+          aria-labelledby={buttonId}
+          className="pb-space-md pl-9 pr-8"
+        >
+          <FaqAnswer answer={faq.answer} />
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function ApplicationSection() {
   const [activeChip, setActiveChip] = useState(0);
+  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <section className="w-full px-margin-tablet lg:px-margin-desktop py-space-xl">
@@ -69,6 +150,32 @@ export default function ApplicationSection() {
           Applicants aged 16–18 participate in simulated sandbox environments with guardian
           awareness. Zero commercial data harvesting. Full privacy protection.
         </p>
+      </div>
+
+      <div
+        id="faq"
+        className="mx-auto mt-space-2xl max-w-3xl border-t border-outline-variant/35 pt-space-xl"
+      >
+        <div className="mb-space-md">
+          <span className="mb-space-xs flex items-center gap-2 font-label-eyebrow text-label-eyebrow uppercase tracking-widest text-secondary">
+            <span className="h-px w-4 bg-secondary" /> Q&amp;A
+          </span>
+          <h3 className="font-headline-md text-headline-md text-primary tracking-tight">
+            Frequently Asked Questions
+          </h3>
+        </div>
+
+        <div>
+          {faqs.map((faq, index) => (
+            <FaqItem
+              key={faq.question}
+              faq={faq}
+              index={index}
+              isOpen={openFaq === index}
+              onToggle={() => setOpenFaq(openFaq === index ? null : index)}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
